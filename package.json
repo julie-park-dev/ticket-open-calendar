@@ -1,0 +1,14 @@
+{
+  "name": "ticket-open-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node collector/run.js",
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test",
+    "build": "node scripts/build-demo.js",
+    "demo": "node scripts/serve.js"
+  }
+}

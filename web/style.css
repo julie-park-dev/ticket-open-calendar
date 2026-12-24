@@ -1,0 +1,305 @@
+:root {
+  --bg: #fafaf8; --fg: #1a1a1a; --muted: #6b6b66; --line: #e4e4df; --card: #ffffff;
+  /* 칩 색 기준 = 예매처: 칩 배경은 연하게, 예매처 글자 뱃지만 진하게. 종류는 테두리 뱃지 */
+  --v-a-c: #4338CA; --v-a-bg: #EBEAFB;
+  --v-b-c: #0F6E66; --v-b-bg: #DFF3F1;
+  --v-c-c: #A21C5C; --v-c-bg: #FBE6F0;
+  --cancel-fg: #8A4B00; /* 경고 글자(취소 마감 확인 필요, admin 실패 상태) */
+  --refund-bg: #FFF1E0; --refund-fg: #7A4A00; --refund-c: #E8891B; /* 취소표 지점: 연한 주황 */
+  --show-line: #d6d6d0; --show-fg: #6b6b66; /* 공연일: 무색(흰 배경·회색 테두리·회색 글자) */
+  --past-bg: #EEEEEA; --past-fg: #5F5F5A; --past-line: #c4c4bd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, "Pretendard", "Noto Sans KR", system-ui, sans-serif; }
+html { overflow-x: clip; } /* 어떤 폭에서도 페이지 가로 스크롤 없음(아래에서 넘침 원인도 각각 막는다) */
+:root { --topbar-h: 92px; } /* app.js가 실제 헤더 높이로 갱신 */
+button, input, select { font: inherit; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+
+/* 상단 바 */
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--card); border-bottom: 1px solid var(--line); padding: 8px 16px; width: 100%; max-width: 100vw; }
+.topbar-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar-row + .topbar-row { margin-top: 8px; }
+.brand { font-size: 18px; margin: 0 8px 0 0; }
+.month-nav { display: flex; align-items: center; gap: 4px; }
+.month-title { min-width: 110px; text-align: center; font-size: 16px; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.btn:hover { background: #f3f3ef; }
+.btn.active { background: var(--fg); color: #fff; border-color: var(--fg); }
+.search { flex: 1 1 160px; max-width: 320px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.view-switch { display: flex; gap: 4px; margin-left: auto; }
+.select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--card); }
+.status { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* 종류 필터 칩 */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip-toggle { border: 1px solid transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; font-size: 12px; opacity: .45; }
+.chip-toggle.on { opacity: 1; }
+#kind-filters .chip-toggle { background: #fff; color: var(--fg); border-color: #c9c9c3; }
+.vendor-chips { gap: 6px; }
+.vendor-toggle { background: var(--vbg); color: var(--vc); border: 1.5px solid var(--vc); font-weight: 700; }
+.vendor-toggle:disabled { background: #EEEEEA; color: #9a9a94; border-color: #ddd; cursor: default; opacity: .8; }
+#pinned-filter { background: #FFE0E6; color: #9B1C3A; }
+#fav-filter { background: #FFF3C4; color: #7A5A00; }
+.fav-toggle.on { background: #FFF3C4; border-color: #E8D27A; }
+.foot { padding: 24px 16px 32px; text-align: right; }
+body.view-detail .foot { max-width: 760px; margin: 0 auto; box-sizing: border-box; padding-left: 0; padding-right: 0; }
+.vendor-note { margin: 4px 0 0; white-space: normal; line-height: 1.4; }
+#vendor-filter option:disabled { color: #9a9a94; }
+.visits { font-size: 12px; margin-bottom: 6px; }
+.login-box { display: inline-flex; flex-direction: column; gap: 6px; align-items: flex-end; margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-align: left; }
+.login-box input { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 13px; margin-right: 4px; }
+/* 예매처 색: 요소에 --vc(진한 색)·--vbg(연한 배경)를 준다 */
+.v-vendor-a { --vc: var(--v-a-c); --vbg: var(--v-a-bg); }
+.v-vendor-b { --vc: var(--v-b-c); --vbg: var(--v-b-bg); }
+.v-vendor-c { --vc: var(--v-c-c); --vbg: var(--v-c-bg); }
+/* 뱃지 묶음: [예매처][종류] */
+.tags { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; margin-right: 4px; }
+.vb { display: inline-block; font-size: 10px; font-weight: 700; line-height: 15px; padding: 0 4px; border-radius: 3px; background: var(--vc, #777); color: #fff; white-space: nowrap; }
+.vb.outline { background: transparent; color: var(--vc, #777); border: 1px solid var(--vc, #777); line-height: 13px; }
+.kb { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; line-height: 13px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; white-space: nowrap; }
+.kb-cancel_deadline { background: var(--vc, #B3261E); color: #fff; border-color: var(--vc, #B3261E); font-weight: 700; }
+.kb-cancel_deadline .alarm { flex: none; }
+.kb-show_date { color: var(--show-fg); border-color: var(--show-line); }
+.kb-refund_point { color: var(--refund-fg); }
+/* 칩·카드 공통: 예매처 연한 배경 + 진한 글자. 취소 마감은 굵은 테두리, 취소표 지점은 연한 주황, 공연일은 무색 */
+.chip, .card { background: var(--vbg, var(--card)); color: var(--vc, var(--fg)); }
+.chip.kind-cancel_deadline, .card.kind-cancel_deadline { border: 2.5px solid var(--vc, #B3261E); }
+.chip.kind-refund_point, .card.kind-refund_point { background: var(--refund-bg); color: var(--refund-fg); }
+.chip.kind-show_date, .card.kind-show_date { background: #fff; color: var(--show-fg); border: 1px solid var(--show-line); }
+.kind-tag.kind-refund_point { background: var(--refund-bg); color: var(--refund-fg); }
+/* 지난 일정: 전부 회색(예매처 뱃지도) */
+.past { background: var(--past-bg) !important; color: var(--past-fg) !important; }
+.tags.past { background: transparent !important; }
+.chip.past, .card.past { border-color: var(--past-line) !important; }
+.past .vb, .past .kb, .row.is-past .vb, .row.is-past .kb { background: var(--past-line) !important; color: #fff !important; border-color: var(--past-line) !important; }
+.past .vb.outline, .row.is-past .vb.outline, .past .kb:not(.kb-cancel_deadline), .row.is-past .kb:not(.kb-cancel_deadline) { background: transparent !important; color: #8a8a84 !important; }
+
+/* 레이아웃 */
+.layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; padding: 16px; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .upcoming { order: -1; } }
+
+/* 캘린더 */
+.calendar { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.weekdays { border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.weekdays > div { padding: 6px; text-align: center; }
+.sun { color: #c0392b; } .sat { color: #1f5fbf; }
+.day { min-height: 120px; min-width: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.day:nth-child(7n) { border-right: none; }
+.day.other { background: #f6f6f3; color: var(--muted); }
+.day.today .date { background: var(--fg); color: #fff; }
+/* 오늘 이전 날짜 칸: 흐리게 */
+.day.past-day { background: #f3f3f0; }
+.day.past-day .date { color: #a3a39c; }
+.date { display: inline-block; align-self: flex-start; font-size: 12px; padding: 1px 6px; border-radius: 999px; }
+.chip { display: block; width: 100%; min-width: 0; max-width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 3px 4px; cursor: pointer; line-height: 1.25; }
+.chip .l1 { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; display: flex; align-items: center; gap: 2px; }
+/* 좁은 칸: 시각은 끝까지 보이고 종류 뱃지만 줄임표 */
+.chip .l1 .tags { flex: 0 1 auto; min-width: 0; margin-right: 0; gap: 2px; }
+.chip .l1 .kb { padding: 0 3px; }
+.chip.kind-refund_point .l1 .tags { flex: none; }
+.chip.kind-refund_point .l1-text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip .l1 .l1-text { flex: none; }
+.chip .l1 .kb { display: inline-block; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.chip .l1 .kb .alarm { vertical-align: -1px; width: 9px; height: 9px; }
+.chip .l1 .kb-cancel_deadline { gap: 1px; }
+.chip.kind-cancel_deadline { padding: 2px 3px; } /* 굵은 테두리만큼 안쪽 여백을 줄여 "취소 마감" 뱃지와 시각이 한 줄에 */
+.chip .l1 .vb { flex: none; padding: 0 3px; }
+.chip .l2 { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); opacity: .85; }
+.chip.past .l2 { color: inherit; }
+.card-title { color: var(--fg); }
+.card.past .card-title { color: inherit; }
+.more { font-size: 11px; color: var(--muted); background: none; border: 0; text-align: left; cursor: pointer; padding: 0 4px; }
+
+/* 날짜순 리스트 */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.past-toggle { align-self: flex-start; font-size: 12px; color: var(--muted); }
+.day-head { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 4px; font-size: 14px; position: sticky; top: var(--topbar-h); z-index: 10; background: var(--bg); padding: 4px 0; }
+.cards, .card { position: relative; z-index: 0; }
+/* 본문 전체를 헤더(z 30) 아래 한 층으로 묶는다(사파리 포함, 본문 안 z-index가 헤더와 겨루지 않게) */
+.layout { position: relative; z-index: 0; isolation: isolate; }
+#hidden-filter { background: #E8E8E3; color: #444; }
+.collect-late { color: #B3261E; font-weight: 600; }
+.day-dday { font-size: 12px; color: var(--muted); font-weight: 500; }
+.cards { display: flex; flex-direction: column; gap: 6px; }
+.card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; min-width: 0; max-width: 100%; }
+.card.past { background: var(--past-bg) !important; color: var(--past-fg) !important; }
+.card-time { color: var(--vc, var(--fg)); }
+.card-label { font-size: 12px; color: var(--refund-fg); }
+.card-time { font-weight: 700; font-size: 14px; }
+.card-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.card-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { font-size: 12px; color: var(--muted); }
+/* 모바일: 헤더 2줄(제목·검색·보기 전환 / 달 이동), 필터는 가로 스크롤 한 줄(유일한 가로 스크롤 예외), 터치 영역 44px */
+@media (max-width: 767px) {
+  .layout { padding: 10px; gap: 10px; }
+  .upcoming { position: static; }
+  .brand { font-size: 16px; margin-right: 4px; }
+  .topbar { padding: 6px 10px; }
+  .topbar-row.main-row { flex-wrap: wrap; gap: 6px; }
+  .month-nav { order: 3; flex: 1 1 100%; justify-content: center; }
+  .month-title { min-width: 96px; font-size: 15px; }
+  .search { flex: 1 1 60px; max-width: none; }
+  .view-switch { margin-left: 0; }
+  .topbar-row.filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 2px; }
+  .topbar-row.filters::-webkit-scrollbar { display: none; }
+  .chips { flex-wrap: nowrap; flex: 0 0 auto; }
+  .chip-toggle, .select { white-space: nowrap; flex: 0 0 auto; }
+  .status { display: none; }
+  .btn, .chip-toggle, .select, .search { min-height: 44px; }
+  .chip-toggle { padding: 0 12px; }
+  .card { min-height: 44px; }
+  .upcoming-list li { min-height: 44px; align-items: center; }
+  /* 점 캘린더 */
+  .day { min-height: 44px; padding: 3px 2px; gap: 2px; align-items: center; cursor: pointer; }
+  .day.selected { outline: 2px solid var(--fg); outline-offset: -2px; border-radius: 6px; }
+  .date { align-self: center; }
+  .weekdays > div { padding: 4px 0; }
+  .detail { padding: 12px; }
+}
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 8px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-sizing: border-box; }
+.dot.kind-presale, .dot.kind-general { background: #9a9a94; } /* 예매: 회색 계열 */
+.dot.kind-cancel_deadline { background: #fff; border: 2px solid #B3261E; } /* 최종 취소 마감: 빨강 테두리 점 */
+.dot.kind-refund_point { background: var(--refund-c); } /* 취소표 지점: 주황 점 */
+.dot.kind-show_date { background: #fff; border: 1.5px solid #9a9a94; } /* 공연일: 회색 테두리 점 */
+.dot.past-dot { background: var(--past-line) !important; border-color: var(--past-line) !important; }
+.dot-more { font-size: 10px; color: var(--muted); line-height: 8px; }
+.day-list { border-top: 1px solid var(--line); padding: 10px; }
+.day-list-head { font-size: 14px; margin: 0 0 6px; }
+
+/* 공연 상세 */
+.detail { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; max-width: 760px; width: 100%; box-sizing: border-box; margin: 0 auto; justify-self: center; }
+.detail .back { margin-bottom: 8px; }
+.detail-head { margin-bottom: 8px; }
+.focus-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 12px; padding: 8px 10px; background: #FFF8E1; border: 1px solid #E8D27A; border-radius: 8px; }
+#detail-dates .copy-link { flex: none; }
+/* 회차 줄: [공연일] 일시 / 취소 마감 · 링크 복사 · 캘린더 (좁으면 둘째 줄) */
+.date-row > .row-main { flex: 0 1 auto; }
+.date-line2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; flex: 1 1 auto; min-width: 0; }
+.date-line2 .row-sub { flex: 1 1 auto; min-width: 0; }
+.date-line2 .gcal { margin-left: 0; }
+@media (max-width: 767px) { .date-line2 { flex-basis: 100%; } }
+.detail-title { font-size: 20px; margin: 6px 0 2px; line-height: 1.3; }
+.detail-venue { margin: 0; }
+.kind-tag.genre { background: var(--fg); color: #fff; }
+.detail-sec { border-top: 1px solid var(--line); padding: 12px 0; }
+.detail-sec h3 { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.row-main { font-weight: 600; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row > .row-sub { flex: 0 1 auto; min-width: 0; }
+.row > .edit-form { flex: 1 1 100%; order: 9; }
+.row > .btn { flex: 0 0 auto; }
+/* 취소표 지점: 회차별 묶음 */
+.refund-group { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.refund-group > h4 { font-size: 13px; margin: 0 0 4px; }
+.refund-group .plain { gap: 4px; }
+.refund-group .row-main { font-weight: 500; }
+.row-sub { font-size: 12px; color: var(--muted); }
+.past-text { color: #9a9a94; }
+.past-text .row-main { font-weight: 500; }
+/* 상세: 지난 줄은 흐리게 + "종료", 체크박스·구글 캘린더 비활성 (admin 수정 버튼·폼은 그대로) */
+.row.is-past > :not(.btn):not(.edit-form) { opacity: .45; }
+.row.is-past .row-main { font-weight: 500; }
+.end-tag { display: inline-block; font-size: 10px; font-weight: 600; line-height: 15px; color: #fff; background: #8a8a84; border-radius: 3px; padding: 0 4px; margin-left: 5px; vertical-align: 1px; white-space: nowrap; }
+.gcal.disabled { color: #9a9a94; text-decoration: none; pointer-events: none; cursor: default; }
+.pick:disabled { cursor: default; }
+.nw { white-space: nowrap; }
+.v-name { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 5px; white-space: nowrap; }
+/* 날짜·시각은 말줄임 없이, 좁으면 줄바꿈 */
+#detail-items .row-main, #detail-dates .row-main, .refund-group .row-main { white-space: normal; overflow: visible; text-overflow: clip; }
+#detail-items .item-head { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+#detail-items .item-head:first-child { margin-top: 0; }
+/* 예매 오픈 기준·회차 박스: 지점이 모두 지나면 회색, 기본 접힘 */
+.refund-group.done { background: var(--past-bg); }
+.refund-group.done > h4 { color: var(--past-fg); cursor: pointer; margin: 0; min-height: 32px; display: flex; align-items: center; }
+.refund-group.done > h4::before { content: "▾"; margin-right: 6px; font-size: 11px; }
+.refund-group.done.collapsed > h4::before { content: "▸"; }
+.refund-group.done:not(.collapsed) > h4 { margin-bottom: 4px; }
+.refund-group.collapsed > ul { display: none; }
+/* 맨 아래 "지난 일정 · N건" 상자 */
+.past-box { background: var(--past-bg); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; margin-top: 12px; }
+.past-box > .past-box-head { display: flex; align-items: center; min-height: 44px; margin: 0; cursor: pointer; color: var(--past-fg); font-size: 13px; }
+.past-box > .past-box-head::before { content: "▾"; margin-right: 6px; font-size: 11px; }
+.past-box.collapsed > .past-box-head::before { content: "▸"; }
+.past-box.collapsed > .past-box-body { display: none; }
+.past-box-body { padding-bottom: 12px; }
+.past-box .refund-group, .past-box .cancel-card, .past-box .past-group { background: transparent; border: 1px solid #dcdcd6; border-radius: 8px; padding: 6px 10px; }
+.past-box .refund-group > h4, .past-box .cc-head { color: var(--past-fg); }
+.past-box { padding: 0 10px; }
+.past-box .past-group .item-head { font-size: 13px; font-weight: 700; color: var(--past-fg); margin: 0 0 4px; list-style: none; }
+.past-box .past-group .plain { gap: 4px; }
+.past-box .row-main { flex: 1 1 0; white-space: normal; overflow: visible; text-overflow: clip; }
+/* 링크 버튼: 글자 세로 가운데 */
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+#detail-links .btn { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+/* 취소 마감 강조 카드 */
+#detail-items .cancel-card { border: 1.5px solid #EF9F27; border-radius: 10px; padding: 8px 10px; background: #FFFBF4; }
+.cc-head { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #854F0B; margin: 0 0 6px; }
+.cc-head .alarm { flex: none; }
+.cancel-card .plain { gap: 8px; }
+.cc-row { align-items: center; }
+.dd-badge { flex: none; min-width: 44px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 3px 6px; background: #FAC775; color: #633806; }
+.dd-badge.next { background: #EF9F27; color: #fff; }
+.row.is-past .dd-badge { background: var(--past-bg); color: var(--past-fg); }
+.cc-row .row-main { flex: 1 1 0; display: flex; flex-direction: column; gap: 1px; white-space: normal; overflow: visible; }
+.cc-when { font-size: 15px; font-weight: 700; color: #633806; }
+.row.is-past .cc-when { color: inherit; }
+.cc-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
+.cc-sub .v-name { margin-left: 4px; }
+.am-tag { display: inline-block; margin-left: 5px; font-size: 10px; font-weight: 700; line-height: 15px; padding: 0 4px; border-radius: 3px; background: #633806; color: #fff; vertical-align: 1px; white-space: nowrap; }
+.warn { color: var(--cancel-fg); font-weight: 600; }
+.link { color: #0B4EA2; font-size: 12px; text-decoration: underline; }
+.gcal { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }
+/* 일정·취소표 지점 줄: 본문은 basis 0으로 줄여서 "구글 캘린더에 추가"가 같은 줄 오른쪽에 남는다 */
+#detail-items .row-main, .refund-group .row-main { flex: 1 1 0; }
+.d-short { display: none; }
+@media (max-width: 767px) {
+  .d-long { display: none; } .d-short { display: inline; } /* 좁은 폭: 짧은 날짜, "구글 캘린더" */
+  .refund-group .row-sub { flex: 1 1 100%; order: 8; padding-left: 24px; } /* 예매처 이름은 둘째 줄 */
+}
+.btn.small { font-size: 12px; padding: 4px 8px; text-decoration: none; }
+.small { font-size: 12px; }
+
+/* 임박한 일정 */
+.upcoming { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; align-self: start; }
+/* 2단(넓은 화면)에서만 옆 칸 고정. 1단·모바일에서는 일반 흐름(헤더 밑으로 붙어 리스트를 가리던 원인) */
+@media (min-width: 1001px) { .upcoming { position: sticky; top: calc(var(--topbar-h) + 16px); } }
+.upcoming h2 { font-size: 14px; margin: 0 0 8px; }
+.upcoming-more { display: block; width: 100%; margin-top: 8px; color: var(--muted); }
+.upcoming-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.upcoming-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: start; cursor: pointer; }
+.upcoming-list li > div { min-width: 0; }
+.dday { font-weight: 700; font-size: 13px; }
+.dday.soon { color: #c0392b; }
+.u-title { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; } /* 긴 제목은 2줄까지, 넘치면 말줄임 */
+.u-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u-sub { font-size: 12px; color: var(--muted); }
+.kind-tag { display: inline-block; border-radius: 4px; padding: 0 5px; font-size: 11px; margin-right: 4px; }
+
+/* B2: 체크 후 .ics, admin 편집, admin 화면 */
+.pick { margin-right: 4px; }
+.ics-bar { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.edit-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; padding: 6px 8px; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; }
+.edit-form input, .edit-form select { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 13px; }
+.edit-form input[type="datetime-local"] { width: 190px; }
+.lock { font-size: 11px; color: var(--muted); }
+.admin-page .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-page .pair > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--card); }
+.admin-page .cand, .admin-page .req { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.admin-page .st-pending { color: #7A5A00; } .admin-page .st-done { color: #0F5A4A; } .admin-page .st-failed, .admin-page .st-unsupported { color: var(--cancel-fg); }
+@media (max-width: 767px) { .admin-page .pair { grid-template-columns: 1fr; } }
+
+/* 수수료 괄호(규칙 값에서): 칩 옆에 두되 넘치면 날짜 아래 작은 줄로 (detail.js fitFees) */
+.fee-sub { display: block; font-size: 11px; font-weight: 400; color: var(--muted); line-height: 1.35; }
+.row:not(.fee-down) .fee-sub { display: none; }
+.row.fee-down .fee-in { display: none; }
+.cc-when .fee-in { font-size: 12px; font-weight: 500; color: #854F0B; }
+.cc-row .fee-sub { color: #854F0B; }
+.row.is-past .cc-when .fee-in, .row.is-past.cc-row .fee-sub { color: inherit; }
+/* 지점 줄: 날짜가 구글 캘린더 링크와 겹치지 않게(칸이 모자라면 링크가 다음 줄로) */
+.refund-group .row-main { min-width: min-content; }
+.refund-group .v-name { white-space: normal; }

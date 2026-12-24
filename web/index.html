@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>티켓 일정</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row main-row">
+      <h1 class="brand">티켓 일정</h1>
+      <nav class="month-nav">
+        <button id="prev-month" class="btn" aria-label="이전 달">‹</button>
+        <strong id="month-title" class="month-title">2026년 12월</strong>
+        <button id="next-month" class="btn" aria-label="다음 달">›</button>
+        <button id="today" class="btn">오늘</button>
+      </nav>
+      <input id="search" class="search" type="search" placeholder="공연명 검색" />
+      <div class="view-switch" role="group" aria-label="보기 전환">
+        <button id="view-calendar" class="btn active" data-view="calendar">캘린더</button>
+        <button id="view-list" class="btn" data-view="list">리스트</button>
+      </div>
+    </div>
+    <div class="topbar-row filters">
+      <div id="kind-filters" class="chips" aria-label="일정 종류"></div>
+      <div id="vendor-filters" class="chips vendor-chips" aria-label="예매처"></div>
+      <button id="pinned-filter" class="chip-toggle" type="button" aria-pressed="false">찜·조회 1,000 이상</button>
+      <button id="fav-filter" class="chip-toggle fav" type="button">★ 관심 공연만</button>
+      <button id="hidden-filter" class="chip-toggle hidden" type="button">숨긴 공연 보기</button>
+      <span id="status" class="status"></span>
+    </div>
+    <p id="vendor-note" class="vendor-note small muted">여러 예매처의 티켓오픈 일정을 모아 보여줍니다</p>
+  </header>
+
+  <main id="main" class="layout">
+    <section id="calendar" class="calendar" aria-label="월간 캘린더">
+      <div class="weekdays">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="day-list" class="day-list hidden"></div>
+    </section>
+    <aside class="upcoming" aria-label="임박한 일정">
+      <h2>임박한 일정</h2>
+      <ol id="upcoming-list" class="upcoming-list"></ol>
+      <button id="upcoming-more" class="btn small upcoming-more hidden" type="button">더보기</button>
+    </aside>
+    <section id="list" class="list hidden" aria-label="날짜순 리스트"></section>
+    <section id="detail" class="detail hidden" aria-label="공연 상세"></section>
+    <section id="admin" class="detail admin-page hidden" aria-label="관리"></section>
+  </main>
+  <footer class="foot">
+    <div id="visit-count" class="visits small muted hidden"></div>
+    <a href="#" id="login-link" class="muted small">관리자</a>
+    <div id="login-box" class="login-box hidden">
+      <div id="login-form">
+        <input id="login-email" type="email" placeholder="이메일" autocomplete="username" />
+        <input id="login-pw" type="password" placeholder="비밀번호" autocomplete="current-password" />
+        <button id="login-pw-btn" class="btn small" type="button">로그인</button>
+        <button id="login-otp-btn" class="btn small" type="button">메일 링크로 로그인</button>
+      </div>
+      <div id="login-state" class="hidden"><span id="login-who" class="small"></span> <a id="admin-link" class="link hidden" href="#/admin">관리 화면</a> <button id="logout-btn" class="btn small" type="button">로그아웃</button></div>
+      <div id="login-msg" class="small muted"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/list.js"></script>
+  <script src="js/ics.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/visits.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

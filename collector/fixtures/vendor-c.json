@@ -1,0 +1,19 @@
+{
+  "name": "예매처 C",
+  "baseUrl": "https://vendor-c.example.com",
+  "holidayPolicy": "review",
+  "notices": [
+    { "noticeNo": "c-301", "goodsNo": "5001", "subject": "달빛우체국 팬미팅 : 답장 티켓오픈 안내", "place": "가상콘서트하우스", "registeredOn": "2026-12-17", "views": 5230,
+      "sales": [{ "type": "멤버십", "opensAt": "2026-12-23 20:00" }, { "type": "일반예매", "opensAt": "2026-12-26 20:00" }],
+      "bodyHtml": "<p>공연일시 : 2027년 1월 10일(일) 오후 2시, 6시</p>" },
+    { "noticeNo": "c-302", "goodsNo": "5002", "subject": "라디오클럽 심야 앙코르", "place": "샘플아트홀 소극장", "registeredOn": "2026-12-21", "views": 640,
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-31 14:00" }],
+      "bodyHtml": "<p>공연일시 : 2027년 1월 30일(토) 오후 9시</p>" },
+    { "noticeNo": "c-303", "goodsNo": "5003", "subject": "종이등대 전국투어 - 견본항 티켓오픈 안내", "place": "견본항 시민홀", "registeredOn": "2026-12-21", "views": 1180,
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-28 20:00" }],
+      "bodyHtml": "<p>공연일시 : 2027년 1월 23일(토) 5시, 1월 24일(일) 3시</p>" },
+    { "noticeNo": "c-304", "goodsNo": "5004", "subject": "티켓오픈 안내", "place": "예시소극장", "registeredOn": "2026-12-21", "views": 90,
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-30 14:00" }],
+      "bodyHtml": "<p>자세한 내용은 추후 공지합니다.</p>" }
+  ]
+}

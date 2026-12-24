@@ -1,0 +1,1084 @@
+{
+ "base_date": "2026-12-21",
+ "vendors": [
+  {
+   "id": "vendor-a",
+   "name": "예매처 A",
+   "active": true
+  },
+  {
+   "id": "vendor-b",
+   "name": "예매처 B",
+   "active": true
+  },
+  {
+   "id": "vendor-c",
+   "name": "예매처 C",
+   "active": true
+  }
+ ],
+ "rules": [
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "before_show_10d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -10,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 10일 전",
+   "sort_order": 10,
+   "fee_flat": 4000,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "before_show_7d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -7,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 7일 전",
+   "sort_order": 20,
+   "fee_flat": null,
+   "fee_pct": 10
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "before_show_3d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -3,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 3일 전",
+   "sort_order": 30,
+   "fee_flat": null,
+   "fee_pct": 20
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "general_open_midnight",
+   "enabled": true,
+   "base": "general_open",
+   "offset_days": 1,
+   "time_of_day": "00:00",
+   "date_only": false,
+   "label": "일반예매 당일 자정",
+   "sort_order": 40,
+   "fee_flat": null,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "12:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "12:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "18:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "18:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "18:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "18:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-a",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "18:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-b",
+   "show_id": null,
+   "rule_key": "before_show_10d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -10,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 10일 전",
+   "sort_order": 10,
+   "fee_flat": 4000,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-b",
+   "show_id": null,
+   "rule_key": "before_show_7d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -7,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 7일 전",
+   "sort_order": 20,
+   "fee_flat": null,
+   "fee_pct": 10
+  },
+  {
+   "vendor_id": "vendor-b",
+   "show_id": null,
+   "rule_key": "before_show_3d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -3,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 3일 전",
+   "sort_order": 30,
+   "fee_flat": null,
+   "fee_pct": 20
+  },
+  {
+   "vendor_id": "vendor-b",
+   "show_id": null,
+   "rule_key": "general_open_plus_7d",
+   "enabled": true,
+   "base": "general_open",
+   "offset_days": 7,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "예매 후 7일 무료 취소 마감",
+   "sort_order": 50,
+   "fee_flat": null,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-b",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "before_show_10d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -10,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 10일 전",
+   "sort_order": 10,
+   "fee_flat": 4000,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "before_show_7d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -7,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 7일 전",
+   "sort_order": 20,
+   "fee_flat": null,
+   "fee_pct": 10
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "before_show_3d",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -3,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "관람 3일 전",
+   "sort_order": 30,
+   "fee_flat": null,
+   "fee_pct": 20
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "general_open_plus_7d",
+   "enabled": true,
+   "base": "general_open",
+   "offset_days": 7,
+   "time_of_day": null,
+   "date_only": false,
+   "label": "예매 후 7일 무료 취소 마감",
+   "sort_order": 50,
+   "fee_flat": null,
+   "fee_pct": null
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -3,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  },
+  {
+   "vendor_id": "vendor-c",
+   "show_id": null,
+   "rule_key": "cancel_deadline",
+   "enabled": true,
+   "base": "show_date",
+   "offset_days": -1,
+   "time_of_day": "17:00",
+   "date_only": false,
+   "label": "취소 마감",
+   "sort_order": 60,
+   "fee_flat": null,
+   "fee_pct": 30
+  }
+ ],
+ "shows": [
+  {
+   "id": "00000000-0000-4000-8000-000000000029",
+   "title": "유리온실밴드 겨울 콘서트 〈첫 서리〉",
+   "venue": "샘플아트홀 대극장",
+   "genre": "concert",
+   "is_favorite": true,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": 2140,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000031",
+     "starts_at": "2027-01-22T20:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000032",
+     "starts_at": "2027-01-23T18:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000033",
+     "starts_at": "2027-01-24T18:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000034",
+     "kind": "presale",
+     "starts_at": "2026-12-22T20:00:00+09:00",
+     "date_only": false,
+     "label": "팬클럽",
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000035",
+     "kind": "general",
+     "starts_at": "2026-12-24T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000036",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-21T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (목 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000031"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000037",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-22T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000032"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000038",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-23T12:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 12:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000033"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000070",
+     "kind": "general",
+     "starts_at": "2026-12-25T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-b",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000071",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-21T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (목 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000031"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000072",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-22T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000032"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000073",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-23T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000033"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-a",
+     "product_url": "https://vendor-a.example.com/products/9001",
+     "notice_url": "https://vendor-a.example.com/notices/a-101"
+    },
+    {
+     "vendor_id": "vendor-b",
+     "product_url": "https://vendor-b.example.com/products/7001",
+     "notice_url": "https://vendor-b.example.com/notices/b-201"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000040",
+   "title": "푸른고래상회 카운트다운 콘서트",
+   "venue": "예시라이브홀",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": 1320,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000042",
+     "starts_at": "2026-12-31T22:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000043",
+     "kind": "general",
+     "starts_at": "2026-12-21T18:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000044",
+     "kind": "cancel_deadline",
+     "starts_at": "2026-12-30T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (수 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000042"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-a",
+     "product_url": "https://vendor-a.example.com/products/9002",
+     "notice_url": "https://vendor-a.example.com/notices/a-102"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000046",
+   "title": "종이등대 전국투어 - 샘플시티",
+   "venue": "샘플시티 문화회관",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": 460,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000048",
+     "starts_at": "2027-01-16T14:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000049",
+     "starts_at": "2027-01-17T15:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000050",
+     "kind": "general",
+     "starts_at": "2026-12-28T19:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000051",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-15T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000048"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000052",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-16T12:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 12:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000049"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-a",
+     "product_url": "https://vendor-a.example.com/products/9003",
+     "notice_url": "https://vendor-a.example.com/notices/a-103"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000054",
+   "title": "모래시계악단 신년 음악회 콘서트",
+   "venue": "가상콘서트하우스",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": 210,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000056",
+     "starts_at": "2027-01-09T19:30:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000057",
+     "kind": "general",
+     "starts_at": "2026-12-23T14:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000058",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-08T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000056"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000090",
+     "kind": "general",
+     "starts_at": "2026-12-23T15:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-b",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000091",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-08T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000056"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-a",
+     "product_url": "https://vendor-a.example.com/products/9004",
+     "notice_url": "https://vendor-a.example.com/notices/a-104"
+    },
+    {
+     "vendor_id": "vendor-b",
+     "product_url": "https://vendor-b.example.com/products/7004",
+     "notice_url": "https://vendor-b.example.com/notices/b-204"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000060",
+   "title": "우산수집가 연말 콘서트",
+   "venue": "예시소극장",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": 380,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000062",
+     "starts_at": "2026-12-26T18:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000063",
+     "starts_at": "2026-12-27T16:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000064",
+     "kind": "general",
+     "starts_at": "2026-12-21T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-a",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000065",
+     "kind": "cancel_deadline",
+     "starts_at": "2026-12-25T18:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 18:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000062"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000066",
+     "kind": "cancel_deadline",
+     "starts_at": "2026-12-26T12:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 12:00)",
+     "source": "computed",
+     "vendor_id": "vendor-a",
+     "show_date_id": "00000000-0000-4000-8000-000000000063"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-a",
+     "product_url": "https://vendor-a.example.com/products/9005",
+     "notice_url": "https://vendor-a.example.com/notices/a-105"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000075",
+   "title": "구름세탁소 설맞이 콘서트",
+   "venue": "예시라이브홀",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": null,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000077",
+     "starts_at": "2027-02-08T17:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000078",
+     "kind": "general",
+     "starts_at": "2026-12-29T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-b",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000079",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-02-05T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00, 연휴 전)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000077"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-b",
+     "product_url": "https://vendor-b.example.com/products/7002",
+     "notice_url": "https://vendor-b.example.com/notices/b-202"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000081",
+   "title": "새벽라디오클럽 콘서트",
+   "venue": "샘플아트홀 소극장",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": null,
+   "notice_views": null,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000083",
+     "starts_at": "2027-01-30T13:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000084",
+     "starts_at": "2027-01-30T17:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000085",
+     "kind": "general",
+     "starts_at": "2026-12-30T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-b",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000086",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-29T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000083"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000087",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-29T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-b",
+     "show_date_id": "00000000-0000-4000-8000-000000000084"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-b",
+     "product_url": "https://vendor-b.example.com/products/7003",
+     "notice_url": "https://vendor-b.example.com/notices/b-203"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000094",
+   "title": "달빛우체국 팬미팅 : 답장",
+   "venue": "가상콘서트하우스",
+   "genre": "fanmeeting",
+   "is_favorite": true,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": null,
+   "notice_views": 5230,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000096",
+     "starts_at": "2027-01-10T14:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000097",
+     "starts_at": "2027-01-10T18:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000098",
+     "kind": "presale",
+     "starts_at": "2026-12-23T20:00:00+09:00",
+     "date_only": false,
+     "label": "멤버십",
+     "source": "collected",
+     "vendor_id": "vendor-c",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000099",
+     "kind": "general",
+     "starts_at": "2026-12-26T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-c",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000100",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-09T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-c",
+     "show_date_id": "00000000-0000-4000-8000-000000000096"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000101",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-09T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-c",
+     "show_date_id": "00000000-0000-4000-8000-000000000097"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-c",
+     "product_url": "https://vendor-c.example.com/products/5001",
+     "notice_url": "https://vendor-c.example.com/notices/c-301"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000103",
+   "title": "라디오클럽 심야 앙코르",
+   "venue": "샘플아트홀 소극장",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": null,
+   "notice_views": 640,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000105",
+     "starts_at": "2027-01-30T21:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000106",
+     "kind": "general",
+     "starts_at": "2026-12-31T14:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-c",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000107",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-29T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-c",
+     "show_date_id": "00000000-0000-4000-8000-000000000105"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-c",
+     "product_url": "https://vendor-c.example.com/products/5002",
+     "notice_url": "https://vendor-c.example.com/notices/c-302"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000109",
+   "title": "종이등대 전국투어 - 견본항",
+   "venue": "견본항 시민홀",
+   "genre": "concert",
+   "is_favorite": false,
+   "hidden": false,
+   "merged_into_id": null,
+   "pinned_count": null,
+   "notice_views": 1180,
+   "show_dates": [
+    {
+     "id": "00000000-0000-4000-8000-000000000111",
+     "starts_at": "2027-01-23T17:00:00+09:00",
+     "date_only": false,
+     "label": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000112",
+     "starts_at": "2027-01-24T15:00:00+09:00",
+     "date_only": false,
+     "label": null
+    }
+   ],
+   "schedules": [
+    {
+     "id": "00000000-0000-4000-8000-000000000113",
+     "kind": "general",
+     "starts_at": "2026-12-28T20:00:00+09:00",
+     "date_only": false,
+     "label": null,
+     "source": "collected",
+     "vendor_id": "vendor-c",
+     "show_date_id": null
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000114",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-22T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (금 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-c",
+     "show_date_id": "00000000-0000-4000-8000-000000000111"
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000115",
+     "kind": "cancel_deadline",
+     "starts_at": "2027-01-23T17:00:00+09:00",
+     "date_only": false,
+     "label": "취소 마감 (토 17:00)",
+     "source": "computed",
+     "vendor_id": "vendor-c",
+     "show_date_id": "00000000-0000-4000-8000-000000000112"
+    }
+   ],
+   "show_links": [
+    {
+     "vendor_id": "vendor-c",
+     "product_url": "https://vendor-c.example.com/products/5003",
+     "notice_url": "https://vendor-c.example.com/notices/c-303"
+    }
+   ]
+  }
+ ]
+}

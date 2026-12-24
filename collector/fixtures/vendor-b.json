@@ -1,0 +1,19 @@
+{
+  "name": "예매처 B",
+  "baseUrl": "https://vendor-b.example.com",
+  "holidayPolicy": "block",
+  "notices": [
+    { "noticeNo": "b-201", "goodsNo": "7001", "subject": "유리온실밴드 콘서트 - 첫 서리 티켓오픈 안내", "place": "샘플아트홀", "registeredOn": "2026-12-18",
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-25 20:00" }],
+      "bodyHtml": "<p>공연 기간: 2027.01.22 ~ 2027.01.24</p><p>공연 시간: 금 20시 / 주말 18시</p>" },
+    { "noticeNo": "b-202", "goodsNo": "7002", "subject": "[단독판매] 티켓오픈 안내", "place": "예시라이브홀", "registeredOn": "2026-12-19",
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-29 20:00" }],
+      "bodyHtml": "<p>안녕하세요. 예매처 B입니다.</p><p>구름세탁소 설맞이 콘서트</p><p>티켓오픈 안내입니다.</p><p>공연 일시: 2027년 2월 8일(월) 오후 5시</p>" },
+    { "noticeNo": "b-203", "goodsNo": "7003", "subject": "새벽라디오클럽 콘서트 티켓오픈 안내", "place": "샘플아트홀 소극장", "registeredOn": "2026-12-20",
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-30 20:00" }],
+      "bodyHtml": "<p>공연 일시: 2027년 1월 30일(토) 오후 1시, 5시</p>" },
+    { "noticeNo": "b-204", "goodsNo": "7004", "subject": "모래시계악단 신년 음악회 콘서트 티켓오픈", "place": "가상 콘서트하우스", "registeredOn": "2026-12-20",
+      "sales": [{ "type": "일반예매", "opensAt": "2026-12-23 15:00" }],
+      "bodyHtml": "<p>공연 일시: 2027년 1월 9일(토) 19:30</p>" }
+  ]
+}

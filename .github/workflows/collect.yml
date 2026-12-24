@@ -1,0 +1,32 @@
+name: Collect (mock)
+
+# Public copy: manual runs only. It reads the sample JSON and writes nothing.
+# The live version runs on a schedule, off the hour to avoid the busiest minute:
+#   schedule:
+#     - cron: "17 0,6,12,18 * * *"   # 03:17, 09:17, 15:17, 21:17 KST
+# It passes --write and gets SUPABASE_URL and SUPABASE_SERVICE_KEY from Actions secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # one failing vendor does not stop the others
+      matrix:
+        adapter: [vendor-a, vendor-b, vendor-c]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm run collect -- --adapter ${{ matrix.adapter }}
