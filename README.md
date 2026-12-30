@@ -4,7 +4,7 @@
 
 Collects concert ticket announcements from several ticketing sites and shows every sale date and cancellation deadline in one calendar.
 
-**Live site (Korean): https://ticket-please.pages.dev/** | [한국어 요약](#한국어-요약)
+**Demo (sample data, Korean): https://encore-planner.pages.dev/** | [한국어 요약](#한국어-요약)
 
 ![Monthly calendar with ticket sale dates and cancellation deadlines, filled with sample data](docs/screenshot-calendar.png)
 
@@ -113,7 +113,7 @@ This project was built with Claude Code.
 
 여러 예매처의 콘서트 티켓오픈 공지를 모아 예매 일정과 취소 마감을 한 캘린더로 보여 주는 서비스입니다.
 
-**사이트: https://ticket-please.pages.dev/**
+**데모(가상 데이터): https://encore-planner.pages.dev/**
 
 - **저장소**: 운영 코드를 공개용으로 재구성한 사본이고, 이전 커밋 이력은 없습니다. 공통 로직을 `collector/lib`로 모으고 어댑터 인터페이스를 붙였습니다.
 - **공개 범위**: 운영 사이트는 국내 예매처 세 곳에서 수집합니다. 실제 예매처 수집기는 각 사이트 약관을 고려해 공개하지 않습니다. 대신 샘플 JSON을 읽는 예시 어댑터가 들어 있습니다. 공연, 공연장, 예매처, 취소 규칙은 모두 지어낸 예시입니다.
